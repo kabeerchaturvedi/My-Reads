@@ -19,7 +19,7 @@ class BooksApp extends Component {
 
     return (
       <div className="app">
-        <BrowserRouter>
+        <BrowserRouter basename={import.meta.env.BASE_URL}>
           <Switch>
             <Route path="/search">
               <SearchBooks />

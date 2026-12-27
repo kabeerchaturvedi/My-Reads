@@ -12,10 +12,12 @@ const jsxInJs = {
   },
 }
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
+  // GitHub Pages serves the build under /<repo-name>/.
+  base: command === 'build' ? '/My-Reads/' : '/',
   plugins: [jsxInJs, react()],
   build: { outDir: 'build' },
   server: { port: 3000 },
   optimizeDeps: { rolldownOptions: { moduleTypes: { '.js': 'jsx' } } },
   test: { environment: 'jsdom', globals: true },
-})
+}))
