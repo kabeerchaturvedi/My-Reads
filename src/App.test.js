@@ -9,6 +9,7 @@ import App from './App'
 **/
 
 it('renders without crashing', () => {
+  vi.stubGlobal('fetch', () => Promise.resolve({ json: () => Promise.resolve({ books: [] }) }))
   const div = document.createElement('div')
   ReactDOM.render(<App />, div)
 })
